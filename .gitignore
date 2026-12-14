@@ -21,3 +21,5 @@ docs/
 
 node_modules/
 .env
+
+.venv/
