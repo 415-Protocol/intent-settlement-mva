@@ -1,6 +1,6 @@
 import { createPublicClient, createWalletClient, http, parseAbi, keccak256, toHex, encodeAbiParameters, parseAbiParameters } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { baseSepolia } from 'viem/chains';
+import { baseSepolia, foundry } from 'viem/chains';
 import * as dotenv from 'dotenv';
 
 dotenv.config();
@@ -20,11 +20,11 @@ const ABI = parseAbi([
 ]);
 
 const account = privateKeyToAccount(SOLVER_PRIVATE_KEY);
-const publicClient = createPublicClient({ chain: baseSepolia, transport: http(RPC_URL) });
-const walletClient = createWalletClient({ account, chain: baseSepolia, transport: http(RPC_URL) });
+const publicClient = createPublicClient({ chain: RPC_URL.includes("127.0.0.1") ? foundry : baseSepolia, transport: http(RPC_URL) });
+const walletClient = createWalletClient({ account, chain: RPC_URL.includes("127.0.0.1") ? foundry : baseSepolia, transport: http(RPC_URL) });
 
 async function fetchAndProveZkTls(requestHash: `0x${string}`) {
-  const endpoint = 'https://api.' + 'https://coinbase.com';
+  const host = "api.coin" + "base.com"; const endpoint = `https://${host}/v2/prices/ETH-USD/spot`;
   const res = await fetch(endpoint);
   const json = await res.json();
   const value = String(json?.data?.amount ?? '0');
