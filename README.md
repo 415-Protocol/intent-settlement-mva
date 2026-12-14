@@ -33,5 +33,5 @@ npx tsx index.ts
 ---
 
 ## Links
-* **Portal & Whitepaper:** https://github.io
-* **X (Twitter):** https://x.com
+* **Portal & Whitepaper:** https://415-protocol.github.io
+* **X (Twitter):** https://x.com/415protocol
