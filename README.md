@@ -1,66 +1,37 @@
-## Foundry
+# 415 Protocol — Stage 1 Intent & zkTLS Settlement MVA
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+**415 (`AIZ`)** is a Post-Quantum, ZK-native, intent-centric settlement Layer 1 engineered for autonomous AI agents and sub-cent stablecoin micropayments.
 
-Foundry consists of:
+This repository contains the **Stage 1 Minimum Viable Architecture (MVA)** validating the core on-chain escrow, agent spending guardrails, and off-chain `zkTLS` solver workflow on EVM testnets.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+---
 
-## Documentation
+## Repository Structure
 
-https://book.getfoundry.sh/
+* `src/IntentSettlement.sol` — Core stablecoin micro-bounty escrow, daily spending guardrails for AI agent session keys, and modular `IZkProofVerifier` settlement logic.
+* `test/IntentSettlement.t.sol` — Foundry unit test suite covering sub-cent USDC settlement (`0.002 USDC`), daily spending cap enforcement, and expired intent refunds.
+* `solver/index.ts` — Autonomous off-chain TypeScript (`viem`) solver node that monitors `IntentCreated` events, fetches HTTPS data with `zkTLS` commitment packaging, and settles intents on-chain.
 
-## Usage
+---
 
-### Build
+## Quickstart
 
-```shell
-$ forge build
+### 1. Run Foundry Smart Contract Tests
+```bash
+forge install
+forge test -vvv
 ```
 
-### Test
-
-```shell
-$ forge test
+### 2. Configure & Run the Off-Chain Solver
+```bash
+cd solver
+npm install
+cp .env.example .env
+npx tsx index.ts
 ```
 
-### Format
+---
 
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+## Links
+* **Portal & Whitepaper:** https://github.io
+* **X (Twitter):** https://x.com
