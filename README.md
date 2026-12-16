@@ -1,3 +1,5 @@
+> **Stage 3 Sovereign Rust L1 Now Live:** This repository houses the Stage 1 EVM proof-of-concept. Explore the live post-quantum Stage 3 testnet at https://415-protocol.github.io/415-node/explorer.html or inspect the Rust node source at https://github.com/415-Protocol/415-node.
+
 # 415 Protocol — Stage 1 Intent & zkTLS Settlement MVA
 
 **415 (`AIZ`)** is a Post-Quantum, ZK-native, intent-centric settlement Layer 1 engineered for autonomous AI agents and sub-cent stablecoin micropayments.
